@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zaapee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Mobile Menu Toggle
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+    // Contact Form Toggle
+    function toggleContactForm() {
+      document.getElementById('contactForm').classList.toggle('hidden');
+    }
+    // Modal Toggle
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+  </script>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-gray-900 text-white fixed w-full z-30 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      
+      <!-- Logo + Company Name -->
+      <div class="flex items-center space-x-3">
+        <img src="https://picsum.photos/200" alt="Logo" 
+             class="w-10 h-10 rounded-full border-2 border-white shadow-md">
+        <h1 class="text-2xl font-bold">Zaapee</h1>
+      </div>
+
+      <!-- Navigation Links (Desktop) -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="#home" class="hover:text-gray-400">Home</a>
+        <a href="javascript:void(0)" onclick="openModal('servicesModal')" class="hover:text-gray-400">Services</a>
+        <a href="javascript:void(0)" onclick="openModal('aboutModal')" class="hover:text-gray-400">About</a>
+        <a href="javascript:void(0)" onclick="openModal('contactModal')" class="hover:text-gray-400">Contact</a>
+      </nav>
+
+      <!-- Mobile Hamburger -->
+      <button class="md:hidden focus:outline-none" onclick="toggleMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden bg-gray-800 md:hidden">
+      <a href="#home" class="block px-4 py-2 hover:bg-gray-700">Home</a>
+      <a href="#services" class="block px-4 py-2 hover:bg-gray-700">Services</a>
+      <a href="#about" class="block px-4 py-2 hover:bg-gray-700">About</a>
+      <a href="javascript:void(0)" onclick="openModal()" class="block px-4 py-2 hover:bg-gray-700">Contact</a>
+    </div>
+  </header>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 w-96 shadow-lg relative">
+      <button onclick="closeModal('contactModal')" class="absolute top-3 right-3 text-gray-500 hover:text-black">&times;</button>
+      <h2 class="text-2xl font-bold mb-4">Contact Us</h2>
+      <p class="mb-2"><strong>📍 Location:</strong> 123 Zaapee Street, Chennai, India</p>
+      <p class="mb-2"><strong>📞 Phone:</strong> +91 99526 26186</p>
+      <p class="mb-2"><strong>📧 Email:</strong> contact@zaapee.com</p>
+      <p class="mb-2"><strong>⏰ Working Hours:</strong> Mon - Sat, 9 AM - 6 PM</p>
+      <div class="mt-4 text-right">
+        <button onclick="closeModal('contactModal')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Close</button>
+      </div>
+    </div>
+  </div>
+   <!-- Services Modal -->
+    <div id="servicesModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 w-96 shadow-lg relative">
+      <button onclick="closeModal('servicesModal')" class="absolute top-3 right-3 text-gray-500 hover:text-black">&times;</button>
+      <h2 class="text-2xl font-bold mb-4">Our Services</h2>
+      <ul class="list-disc list-inside space-y-2">
+        <li>Website Development</li>
+        <li>E-Commerce Solutions</li>
+        <li>UI/UX Design</li>
+        <li>Mobile App Development</li>
+        <li>Digital Marketing</li>
+        <li>Cloud Solutions</li>
+      </ul>
+      <div class="mt-4 text-right">
+        <button onclick="closeModal('servicesModal')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!--About Model-->
+  <div id="aboutModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 w-96 shadow-lg relative">
+      <button onclick="closeModal('aboutModal')" class="absolute top-3 right-3 text-gray-500 hover:text-black">&times;</button>
+      <h2 class="text-2xl font-bold mb-4">About us</h2>
+      <p class="mb-2">Zaapee Technologie is a pioneering full-stack technology firm dedicated to delivering cutting-edge digital solutions. We excel in crafting scalable, performance-driven web and mobile experiences that empower businesses to thrive in a dynamic digital landscape. Our talented team combines creative design with robust engineering standards—building intuitive, secure, and high-performing applications. From custom development to seamless user experiences, Zapee Technologie is committed to shaping the future of digital innovation.</p>
+      <div class="mt-4 text-right">
+        <button onclick="closeModal('aboutModal')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section with Background Video -->
+  <section id="home" class="relative h-screen overflow-hidden flex items-center justify-center">
+    <video autoplay muted loop playsinline class="absolute w-auto min-w-full min-h-full max-w-none z-0 object-cover">
+      <source src="https://cdn.dribbble.com/userupload/44198677/file/original-30a0df7865954878db0bc8b37e1a76cf.mp4" type="video/mp4" />
+    </video>
+    <div class="absolute inset-0 bg-black bg-opacity-60 z-10"></div>
+    <div class="relative z-20 text-center text-white px-4">
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Build Your Digital Presence</h2>
+      <p class="text-lg md:text-xl mb-6">Custom websites, apps, and solutions to grow your business.</p>
+      <a href="https://wa.me/919952626186?text=Hi%20I%20am%20interested%20in%20getting%20a%20free%20quote"target="_blank" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md text-lg">Get a Free Quote</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 bg-white">
+    <div class="container mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-10">Our Services</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="shadow-lg p-6 rounded-lg border hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold mb-2">Website Development</h3>
+          <p>Custom, SEO-friendly websites built with performance in mind.</p>
+        </div>
+        <div class="shadow-lg p-6 rounded-lg border hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold mb-2">E-Commerce Solutions</h3>
+          <p>Secure and scalable platforms for selling your products online.</p>
+        </div>
+        <div class="shadow-lg p-6 rounded-lg border hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold mb-2">UI/UX Design</h3>
+          <p>Clean, intuitive, and modern interfaces for better user engagement.</p>
+        </div>
+        <!-- New Services -->
+        <div class="shadow-lg p-6 rounded-lg border hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold mb-2">Mobile App Development</h3>
+          <p>Innovative mobile apps for Android & iOS to grow your reach.</p>
+        </div>
+        <div class="shadow-lg p-6 rounded-lg border hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold mb-2">Digital Marketing</h3>
+          <p>Boost your brand visibility with targeted online marketing.</p>
+        </div>
+        <div class="shadow-lg p-6 rounded-lg border hover:scale-105 transition-transform duration-300">
+          <h3 class="text-xl font-semibold mb-2">Cloud Solutions</h3>
+          <p>Scalable and secure cloud integrations for your business needs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="bg-gray-100 py-20">
+    <div class="container mx-auto flex flex-col md:flex-row items-center px-4 md:px-0">
+      <div class="md:w-1/2 mb-2 md:mb-0">
+        <img src="https://picsum.photos/600/400" alt="About" class="rounded-lg shadow-md">
+      </div>
+      <div class="px-4 py-8 text-center md:text-left">
+        <h2 class="text-2xl font-bold mb-4">About Zaapee</h2>
+        <p class="mb-6 max-w-xl mx-auto">
+          We are a full-stack web development agency focused on delivering beautiful and powerful websites, applications, and digital tools. We work with modern tech stacks to help clients achieve results.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-gray-900 text-white py-20">
+    <div class="container mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-6">Let’s Work Together</h2>
+      <p class="mb-6">Ready to start your next project? We'd love to hear from you.</p>
+      <button onclick="toggleContactForm()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md text-lg">Email Us</button>
+      
+      <!-- Contact Form -->
+      <div id="contactForm" class="hidden mt-8 text-gray-900 bg-white p-6 rounded-lg max-w-md mx-auto">
+        <form>
+          <input type="text" placeholder="Your Name" class="w-full mb-4 p-2 border rounded">
+          <input type="email" placeholder="Your Email" class="w-full mb-4 p-2 border rounded">
+          <textarea placeholder="Your Message" class="w-full mb-4 p-2 border rounded"></textarea>
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Send</button>
+        </form>
+        <div class="mt-4 text-sm">
+          <p>Email: contact@zaapee.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-6">
+    <div class="container mx-auto text-center">
+      <p>© 2025 Zaapee. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
